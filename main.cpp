@@ -36,5 +36,21 @@ int main() {
     int stErr = ma_determinant(nullptr, n, &det);
     std::cout << "nullptr status: " << stErr << " (" << ma_errorString(stErr) << ")\n";
 
+    // Граничний випадок: вироджена матриця (det == 0)
+    std::vector<double> singMat = {1.0, 2.0, 2.0, 4.0};
+    double detSing = 0.0;
+    int stDetSing = ma_determinant(singMat.data(), 2, &detSing);
+    std::cout << "singular det status: " << stDetSing << " (" << ma_errorString(stDetSing)
+              << "), det = " << detSing << "\n";
+
+    std::vector<double> invSing(4, 0.0);
+    int stInvSing = ma_inverse(singMat.data(), 2, invSing.data());
+    std::cout << "singular inverse status: " << stInvSing << " (" << ma_errorString(stInvSing) << ")\n";
+
+    // Граничний випадок: некоректна розмірність (n = 0)
+    double detZero = 0.0;
+    int stZeroN = ma_determinant(m.data(), 0, &detZero);
+    std::cout << "n=0 status: " << stZeroN << " (" << ma_errorString(stZeroN) << ")\n";
+
     return 0;
 }
